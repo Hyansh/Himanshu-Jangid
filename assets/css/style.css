@@ -47,6 +47,13 @@ section{position:relative}
 .btn-solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .btn-solid::before{background:var(--bg)}
 .btn span{display:block}
+/* Download Resume and Contact for Interview always travel together */
+.btn-pair{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn-mail{gap:.7rem;padding-inline:1.35rem 1.6rem}
+.btn-mail svg{width:1.3rem;height:1.3rem;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+.btn-mail .flap{transform-origin:12px 6.5px;transition:transform .5s var(--ease)}
+.btn-mail .lid{transition:opacity .2s}
+.btn:active{scale:.97}
 
 /* ---------- 3 Nav ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:40;height:4.25rem;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad);transition:background .4s}
@@ -324,6 +331,9 @@ body:has(dialog[open]){overflow:hidden}
   .btn:hover{color:var(--bg)}
   .btn-solid:hover{color:var(--fg)}
   .btn:hover::before{transform:none}
+  .btn-mail:hover svg{transform:translateY(.16rem)}
+  .btn-mail:hover .flap{transform:scaleY(-.85)}
+  .btn-mail:hover .lid{opacity:0}
   .nav nav a:hover{color:#fff}
   .past article:hover,.card:hover{background:#fff;color:#080808;border-color:#fff}
   .past article:hover .soft,.card:hover .soft,.card:hover p:not(.soft){color:#444}
@@ -438,4 +448,23 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:960px) and (min-width:620px){
   .panels{display:grid;grid-template-columns:1fr 1fr}
   .panel:first-child{grid-column:1/-1;aspect-ratio:2/1}
+}
+
+/* On phones the pair stacks at one shared width */
+@media (max-width:480px){
+  .btn-pair{display:grid;width:min(100%,17rem)}
+  .btn-pair .btn,.hero .btns>.btn{justify-content:center}
+  .hero .btns>.btn{width:min(100%,17rem)}
+}
+
+/* Beside the name on desktop: tighter buttons, so the pair fits on one line */
+@media (min-width:1025px){
+  .hero-main{column-gap:1.25rem}
+  .hero .btns,.hero .btn-pair{gap:.5rem}
+  .hero .btn{padding-inline:.9rem;font-size:.9375rem}
+  .hero .btn-mail{gap:.5rem}
+}
+@media (min-width:761px) and (max-width:900px){
+  .contact .btn-pair{gap:.5rem}
+  .contact .btn-pair .btn{padding-inline:.95rem;font-size:.9375rem}
 }
