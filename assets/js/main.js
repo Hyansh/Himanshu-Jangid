@@ -68,7 +68,7 @@
     e.target.classList.toggle('live', e.isIntersecting);
     e.target.classList.toggle('paused', !e.isIntersecting);
   }));
-  $$('.draw,.tech').forEach(el => live.observe(el));
+  $$('.draw,.tech,.ill').forEach(el => live.observe(el));
 
   /* ---------- Navigation ---------- */
   const nav = $('#nav');
@@ -76,7 +76,7 @@
   const links = $$('#menu a');
   const mark = $('.nav-mark');
   /* Sections without their own menu entry count towards a related one */
-  const sections = [...links.map((a, i) => [$(a.hash), i]), [$('#systems'), 3], [$('#academic'), 2]]
+  const sections = [...links.map((a, i) => [$(a.hash), i]), [$('#hvac-projects'), 3], [$('#systems'), 3], [$('#academic'), 2]]
     .sort((a, b) => (a[0].compareDocumentPosition(b[0]) & 4 ? -1 : 1));
   let current = -1;
   links.forEach((a, i) => a.style.setProperty('--i', i));
