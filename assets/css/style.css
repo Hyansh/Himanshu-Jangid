@@ -204,6 +204,7 @@ section{position:relative}
 .panel::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,8,8,.92))}
 .panel>div{position:absolute;z-index:1;left:1.25rem;right:1.25rem;bottom:1.25rem}
 .panel h3{font-size:1.25rem;letter-spacing:-.015em;transition:font-size .6s var(--ease)}
+.panel b{display:block;font-size:clamp(2.75rem,4vw,4.25rem);font-weight:650;letter-spacing:-.04em;line-height:1;margin-bottom:.15em}
 .panel p{width:24rem;max-width:calc(100vw - 5rem);color:#d6d6d6;margin-top:.6rem;opacity:0;transform:translateY(.75rem);transition:opacity .3s,transform .5s var(--ease);height:0}
 @media (min-width:961px){.panel.on h3{font-size:2.1rem}}
 .panel.on p{opacity:1;transform:none;height:auto;transition-delay:.25s}
@@ -471,3 +472,11 @@ body:has(dialog[open]){overflow:hidden}
   .contact .btn-pair{gap:.5rem}
   .contact .btn-pair .btn{padding-inline:.95rem;font-size:.9375rem}
 }
+/* Room for the project numbers on narrow panels */
+@media (min-width:961px) and (max-width:1240px){
+  .panel>div{left:.8rem;right:.6rem}
+  .panel:not(.on) h3{font-size:1.02rem}
+  .panel b{font-size:2.5rem}
+}
+@media (max-width:960px){.panel::after{inset:0;background:linear-gradient(rgba(8,8,8,.1),rgba(8,8,8,.62) 50%,rgba(8,8,8,.92))}}
+@media (max-width:420px){.panel,.panel.on{aspect-ratio:1}}
